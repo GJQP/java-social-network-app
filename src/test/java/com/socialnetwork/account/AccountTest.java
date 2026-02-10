@@ -12,4 +12,37 @@ public class AccountTest {
         assertThat(account.getAccountName())
             .isEqualTo("Alice");
     }
+
+    @Test
+    public void writeMessage() {
+        Account account = new Account("Bob");
+        account.writeMessage("Damn! We lost!");
+        assertThat(account.getTimeline())
+            .hasSize(1);
+    }
+
+    @Test
+    public void followAccount() {
+        Account account = new Account("Charlie");
+        Account followingAccount = new Account("Alice");
+        account.follow(followingAccount);
+        assertThat(account.getFollowing())
+            .hasSize(1)
+            .first()
+            .isEqualTo(followingAccount);
+    }   
+
+    @Test
+    public void getOrderedTimeline() {
+        Account account = new Account("Bob");
+        account.writeMessage("Damn! We lost!");
+        account.writeMessage("Good game though.");
+        assertThat(account.getTimeline())
+            .hasSize(2);
+            
+        assertThat(account.getTimeline().get(0).getTimelineMessage())    
+            .startsWith("Good game though.")
+            .endsWith(" ago)");
+    }
+
 }
