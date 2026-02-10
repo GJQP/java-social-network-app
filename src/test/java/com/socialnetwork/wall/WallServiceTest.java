@@ -62,7 +62,7 @@ public class WallServiceTest {
         account.writeMessage("I love the weather today");
         PostCreatedEvent event = new PostCreatedEvent(account, account.getTimeline().get(0));
 
-        wall.handlePostCreated(event);
+        wall.handleEvent(event);
 
         assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");

@@ -4,10 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.socialnetwork.account.Account;
+import com.socialnetwork.events.EventListenerInterface;
 import com.socialnetwork.post.Post;
 import com.socialnetwork.post.TimelineInterface;
 
-public class WallService {
+public class WallService implements EventListenerInterface<PostCreatedEvent> {
     
     public List<TimelineInterface> getWall(Account account){
 
@@ -32,7 +33,7 @@ public class WallService {
 
     }
 
-    public void handlePostCreated(PostCreatedEvent event) {
+    public void handleEvent(PostCreatedEvent event) {
 
     }
 
