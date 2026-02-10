@@ -36,7 +36,7 @@ public class Account {
     }
     
     public List<Post> getTimeline() {
-        return timeline;
+        return List.copyOf(timeline);
     }
 
 }

@@ -17,6 +17,10 @@ public class Post {
         return String.format("%s (%s)", message, getElapsedTime());
     }
 
+    public long getPublishedInstantValue() {
+        return publishedInstant.getEpochSecond();
+    }
+
     private String getElapsedTime() {
         Duration elapsedTime = Duration.between(publishedInstant, Instant.now());
 
