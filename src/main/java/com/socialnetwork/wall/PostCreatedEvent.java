@@ -27,4 +27,8 @@ public class PostCreatedEvent implements TimelineInterface{
         return post;
     }
 
+    public Account getAccount() {
+        return account;
+    }
+
 }

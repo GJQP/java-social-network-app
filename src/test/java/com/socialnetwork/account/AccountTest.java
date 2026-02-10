@@ -45,4 +45,16 @@ public class AccountTest {
             .startsWith("Good game though.");
     }
 
+    @Test
+    public void getFollowers() {
+        Account account = new Account("Charlie");
+        Account followingAccount = new Account("Alice");
+        account.follow(followingAccount);
+
+        assertThat(followingAccount.getFollowers())
+            .hasSize(1)
+            .first()
+            .isEqualTo(account);
+    }
+
 }
