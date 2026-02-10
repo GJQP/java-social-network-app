@@ -3,7 +3,7 @@ package com.socialnetwork.post;
 import java.time.Duration;
 import java.time.Instant;
 
-public class Post {
+public class Post implements TimelineInterface {
 
     private String message;
     private Instant publishedInstant;
@@ -17,6 +17,7 @@ public class Post {
         return post2.publishedInstant.compareTo(post1.publishedInstant);
     }
 
+    @Override
     public String getTimelineMessage() {
         return String.format("%s (%s)", message, getElapsedTime());
     }
