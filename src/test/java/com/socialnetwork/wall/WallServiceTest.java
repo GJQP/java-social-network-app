@@ -9,7 +9,7 @@ import com.socialnetwork.account.Account;
 public class WallServiceTest {
     
     @Test
-    public void getWallMessagesFromAccount(){
+    public void getWallMessagesFromAccount() throws Exception{
 
         Account followingAccount1 = new Account("Alice");
         Account followingAccount2 = new Account("Bob");
@@ -17,9 +17,12 @@ public class WallServiceTest {
 
         
         followingAccount1.writeMessage("I love the weather today");
+        Thread.sleep(1);
         followingAccount2.writeMessage("Damn! We lost!");
+        Thread.sleep(1);
         followingAccount2.writeMessage("Good game though.");
-
+        Thread.sleep(1);
+        
         account.follow(followingAccount1);
         account.follow(followingAccount2);
 
@@ -29,7 +32,7 @@ public class WallServiceTest {
             .hasSize(3);
 
         assertThat(wall.getWall(account).get(0).getTimelineMessage())
-            .startsWith("Good game though.")
+            .startsWith("Bob - Good game though.")
             .endsWith("ago)");
 
         account.writeMessage("I'm in New York today! Anyone want to have a coffee?");
@@ -38,7 +41,7 @@ public class WallServiceTest {
             .hasSize(4);
 
         assertThat(wall.getWall(account).get(0).getTimelineMessage())
-            .startsWith("I'm in New York today! Anyone want to have a coffee?")
+            .startsWith("Charlie - I'm in New York today! Anyone want to have a coffee?")
             .endsWith("ago)");
 
     }
