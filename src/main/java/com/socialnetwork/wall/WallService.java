@@ -1,6 +1,5 @@
 package com.socialnetwork.wall;
 
-import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
