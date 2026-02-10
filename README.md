@@ -21,8 +21,10 @@ The goal is to code a social networking application on a console based applicati
 
 The directory structure will have a screaming architecture pattern, this means the directory structure itself will tell what the software is about. But also, mantaining an hexagonal architecture centered on dependency.
 
-## Trade-offs
-
 Now that Posting and Reading are ready, and each user can follow another Account. Each time an Account writes a message must be seen to every follower, which hints to a domain event. So every time a user writes each follower can read it on the wall. Currently the WallService will create the list iterating on each Account which is not scalable, but introduced a common interface to go format how a timeline or wall can be printed.
 
-The old WallPost class now turns into a Event, and events will be published as the accounts write messages. Also appears the scenario where the existing posts must be notified to the new follower wall.
+The old WallPost class now turns into a Event, and events will be published as the accounts write messages. Also appears the scenario where the existing posts must be notified to the new follower's wall.
+
+## Trade-offs
+
+While the WallService will have in memory all accounts wall. It will be faster to obtain the wall of the given Account because it will already be ready to read, instead of computing the result. All information of the same Post will be stored once.
