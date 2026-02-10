@@ -38,8 +38,11 @@ public class AccountTest {
         account.writeMessage("Damn! We lost!");
         account.writeMessage("Good game though.");
 
-        assertThat(account.getTimeline().peek().getTimelineMessage())
-            .startsWith("Good game though."); 
+        assertThat(account.getTimeline())
+            .hasSize(2);
+
+        assertThat(account.getTimeline().get(0).getTimelineMessage())
+            .startsWith("Good game though.");
     }
 
 }
