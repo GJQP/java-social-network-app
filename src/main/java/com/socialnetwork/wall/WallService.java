@@ -19,9 +19,9 @@ public class WallService {
         }
 
         List<Post> sortedWallMessages = unsortedWallMessages.stream()
-            .sorted((post1, post2) -> Long.compare(post2.getPublishedInstantValue(), post1.getPublishedInstantValue()))
+            .sorted((post1, post2) -> Post.compare(post1, post2))
             .toList();
-       
+
         return sortedWallMessages;
     }
 

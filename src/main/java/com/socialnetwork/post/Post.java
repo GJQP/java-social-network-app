@@ -13,12 +13,12 @@ public class Post {
         this.publishedInstant = Instant.now();
     }
 
-    public String getTimelineMessage() {
-        return String.format("%s (%s)", message, getElapsedTime());
+    public static int compare(Post post1, Post post2) {
+        return post2.publishedInstant.compareTo(post1.publishedInstant);
     }
 
-    public long getPublishedInstantValue() {
-        return publishedInstant.getEpochSecond();
+    public String getTimelineMessage() {
+        return String.format("%s (%s)", message, getElapsedTime());
     }
 
     private String getElapsedTime() {
