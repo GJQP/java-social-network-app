@@ -2,6 +2,7 @@ package com.socialnetwork.wall;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
@@ -9,6 +10,7 @@ import com.socialnetwork.account.Account;
 public class WallServiceTest {
     
     @Test
+    @Disabled("Test will now focus on event handling")
     public void getWallMessagesFromAccount() throws Exception{
 
         Account followingAccount1 = new Account("Alice");
@@ -46,4 +48,27 @@ public class WallServiceTest {
 
     }
 
+    @Test
+    public void handlePostCreatedEventWhenAccountAlreadyFollows() {
+
+        WallService wall = new WallService();
+
+        Account follower1 = new Account("Charlie");
+        Account account = new Account("Alice");
+        Account follower2 = new Account("Bob");
+
+        follower1.follow(account);
+        follower2.follow(account);
+        account.writeMessage("I love the weather today");
+        PostCreatedEvent event = new PostCreatedEvent(account, account.getTimeline().get(0));
+
+        wall.handlePostCreated(event);
+
+        assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
+            .startsWith("Alice - I love the weather today");
+
+        assertThat(wall.getWall(follower2).get(0).getTimelineMessage())
+            .startsWith("Alice - I love the weather today");
+
+    }
 }

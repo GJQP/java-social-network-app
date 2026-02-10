@@ -11,24 +11,28 @@ public class WallService {
     
     public List<TimelineInterface> getWall(Account account){
 
-        List<WallPost> unsortedWallMessages = new ArrayList<>();
+        List<PostCreatedEvent> unsortedWallMessages = new ArrayList<>();
 
         for (Post post : account.getTimeline()){
-            unsortedWallMessages.add(new WallPost(account, post));
+            unsortedWallMessages.add(new PostCreatedEvent(account, post));
         }
 
         for (Account followingAccount : account.getFollowing()) {
             for (Post post : followingAccount.getTimeline())
-                unsortedWallMessages.add(new WallPost(followingAccount, post));
+                unsortedWallMessages.add(new PostCreatedEvent(followingAccount, post));
         }
 
-        List<WallPost> sortedWallMessages = unsortedWallMessages.stream()
+        List<PostCreatedEvent> sortedWallMessages = unsortedWallMessages.stream()
             .sorted((post1, post2) -> Post.compare(post1.getPost(), post2.getPost()))
             .toList();
 
         List<TimelineInterface> wallMessages = new ArrayList<>(sortedWallMessages);
 
         return wallMessages;
+
+    }
+
+    public void handlePostCreated(PostCreatedEvent event) {
 
     }
 

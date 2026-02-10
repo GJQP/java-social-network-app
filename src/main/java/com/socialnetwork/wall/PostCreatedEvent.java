@@ -8,12 +8,12 @@ import com.socialnetwork.post.TimelineInterface;
  * This class will handle how post are formatted on the wall.
  * 
  */
-public class WallPost implements TimelineInterface{
+public class PostCreatedEvent implements TimelineInterface{
 
     private Account account;
     private Post post;
     
-    public WallPost(Account account, Post post) {
+    public PostCreatedEvent(Account account, Post post) {
         this.account = account;
         this.post = post;
     }
