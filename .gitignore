@@ -9,3 +9,6 @@ build
 
 # Ignore vscode
 .vscode
+
+# Ignore build classes
+bin
