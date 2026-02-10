@@ -8,7 +8,7 @@ public class PostTest {
     
     @Test
     public void getTimelineMessage(){
-        Post post = new Post();
+        Post post = new Post("Good game though.");
         assertThat(post.getTimelineMessage())    
             .startsWith("Good game though.")
             .endsWith(" ago)");

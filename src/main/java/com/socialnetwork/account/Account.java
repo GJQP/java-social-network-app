@@ -19,7 +19,7 @@ public class Account {
     }
 
     public void writeMessage(String message){
-        timeline.push(new Post());
+        timeline.push(new Post(message));
     }
 
     public void follow(Account account){
