@@ -1,6 +1,7 @@
 package com.socialnetwork.account;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import org.junit.jupiter.api.Test;
 
@@ -55,6 +56,20 @@ public class AccountTest {
             .hasSize(1)
             .first()
             .isEqualTo(account);
+    }
+
+    @Test
+    public void preventFollowingSelf() {
+        Account account = new Account("Alice");
+
+        assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                account.follow(account);
+            }).withMessage("Account cannot follow itself");
+
+        assertThat(account.getFollowing())
+            .isEmpty();
+        
     }
 
 }
