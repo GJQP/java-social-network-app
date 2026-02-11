@@ -9,6 +9,7 @@ import java.util.Map;
 import com.socialnetwork.account.Account;
 import com.socialnetwork.account.NewFollowerEvent;
 import com.socialnetwork.account.NewFollowerListener;
+import com.socialnetwork.post.Post;
 import com.socialnetwork.post.PostCreatedEvent;
 import com.socialnetwork.post.PostCreatedListener;
 import com.socialnetwork.post.TimelineInterface;
@@ -47,6 +48,24 @@ public class WallService implements PostCreatedListener, NewFollowerListener{
     @Override
     public void handleEvent(NewFollowerEvent event) {
         
+        final Account follower = event.follower();
+        final Account followed = event.followed();
+
+        wallMessages.computeIfAbsent(follower, k -> new ArrayList<>());
+        // Compute for every post of the followed account the wall messages for the new follower
+
+        List<WallPost> wallPosts = new ArrayList<>();
+        for (Post post : followed.getTimeline()) {
+            wallPosts.add(new WallPost(followed, post));
+        }
+        wallPosts.addAll(wallMessages.get(follower));
+
+        //Order them
+        wallPosts = wallPosts.stream()
+                            .sorted((p1, p2) -> Post.compare(p2.post(), p1.post()))
+                            .toList();
+
+        wallMessages.put(follower, wallPosts);
     }
 
 }

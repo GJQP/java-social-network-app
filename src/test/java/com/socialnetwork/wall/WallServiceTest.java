@@ -92,6 +92,9 @@ public class WallServiceTest {
         wall.handleEvent(event1);
         wall.handleEvent(event2);
 
+        assertThat(wall.getWall(follower1))
+            .hasSize(1);
+
         assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
 
