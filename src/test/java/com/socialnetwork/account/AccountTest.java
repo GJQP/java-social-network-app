@@ -72,4 +72,13 @@ public class AccountTest {
         
     }
 
+    @Test
+    public void preventWritingEmptyMessage() {
+        Account account = new Account("Alice");
+        assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                account.writeMessage("");
+            }).withMessage("Message cannot be empty");
+    }
+
 }
