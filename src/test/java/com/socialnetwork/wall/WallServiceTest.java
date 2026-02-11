@@ -2,6 +2,7 @@ package com.socialnetwork.wall;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -10,6 +11,13 @@ import com.socialnetwork.account.NewFollowerEvent;
 import com.socialnetwork.post.PostCreatedEvent;
 
 public class WallServiceTest {
+
+    private WallService wallService;
+
+    @BeforeEach
+    public void setUp() {
+        wallService = new WallService();
+    }
     
     @Test
     @Disabled("Test will now focus on event handling")
@@ -53,52 +61,55 @@ public class WallServiceTest {
     @Test
     public void handlePostCreatedEventWhenAccountAlreadyFollows() {
 
-        WallService wall = new WallService();
-
         Account follower1 = new Account("Charlie");
         Account account = new Account("Alice");
         Account follower2 = new Account("Bob");
 
         follower1.follow(account);
         follower2.follow(account);
-        account.writeMessage("I love the weather today");
-        PostCreatedEvent event = new PostCreatedEvent(account, account.getTimeline().get(0));
 
-        wall.handleEvent(event);
+        writeMessage(account, "I love the weather today");
 
-        assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
+        assertThat(wallService.getWall(follower1).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
 
-        assertThat(wall.getWall(follower2).get(0).getTimelineMessage())
+        assertThat(wallService.getWall(follower2).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
 
     }
 
     @Test
     public void handleNewFollowerEvent() {
-        WallService wall = new WallService();
 
         Account account = new Account("Alice");
         account.writeMessage("I love the weather today");
 
         Account follower1 = new Account("Charlie");
         Account follower2 = new Account("Bob");
-        follower1.follow(account);
-        follower2.follow(account);
 
-        NewFollowerEvent event1 = new NewFollowerEvent(follower1, account);
-        NewFollowerEvent event2 = new NewFollowerEvent(follower2, account);
+        follow(follower1, account);
+        follow(follower2, account);
 
-        wall.handleEvent(event1);
-        wall.handleEvent(event2);
-
-        assertThat(wall.getWall(follower1))
+        assertThat(wallService.getWall(follower1))
             .hasSize(1);
 
-        assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
+        assertThat(wallService.getWall(follower1).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
 
-        assertThat(wall.getWall(follower2).get(0).getTimelineMessage())
+        assertThat(wallService.getWall(follower2).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
     }
+
+    private void follow(Account follower, Account account) {
+        follower.follow(account);
+        NewFollowerEvent event = new NewFollowerEvent(follower, account);
+        wallService.handleEvent(event);
+    }
+
+    private void writeMessage(Account account, String message) {
+        account.writeMessage(message);
+        PostCreatedEvent event = new PostCreatedEvent(account, account.getTimeline().get(0));
+        wallService.handleEvent(event);
+    }
+
 }

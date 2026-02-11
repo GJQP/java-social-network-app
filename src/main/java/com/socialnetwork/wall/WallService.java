@@ -50,10 +50,13 @@ public class WallService implements PostCreatedListener, NewFollowerListener{
         
         final Account follower = event.follower();
         final Account followed = event.followed();
-
+        
         wallMessages.computeIfAbsent(follower, k -> new ArrayList<>());
+        // If there are no posts dont compute the wall
+        if (followed.getTimeline().isEmpty()) return;
+        
         // Compute for every post of the followed account the wall messages for the new follower
-
+        
         List<WallPost> wallPosts = new ArrayList<>();
         for (Post post : followed.getTimeline()) {
             wallPosts.add(new WallPost(followed, post));
