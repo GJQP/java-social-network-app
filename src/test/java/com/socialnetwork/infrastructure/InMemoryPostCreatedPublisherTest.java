@@ -1,4 +1,4 @@
-package com.socialnetwork.architecture;
+package com.socialnetwork.infrastructure;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
