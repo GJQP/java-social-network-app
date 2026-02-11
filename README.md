@@ -29,7 +29,9 @@ The WallPost reappers to handle the initial responsability of formatting the Wal
 
 The wall service required multiple events and where placed in the correct folder. Now any service can handle many events implementing the required interface that will be used by the publisher. The old previous test was reused and handled both scenarios at the same time.
 
-Still we need to prevent an Account to follow itself to prevent a loop. Our core will be ready to be assembled to the architectural part which in this case will be the console and the publisher. 
+Still we need to prevent an Account to follow itself to prevent a loop. Our core will be ready to be assembled to the infrastructure which in this case will be the console and the publisher. 
+
+Now that we have the services, the controller needs to implement the full use case. It begins to appear the output port to call the method that will implement the printing in the console and the interfaces to call the publisher. 
 
 ## Trade-offs
 
