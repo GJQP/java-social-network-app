@@ -1,0 +1,78 @@
+package com.socialnetwork.infrastructure;
+
+import java.util.Scanner;
+
+import com.socialnetwork.account.AccountService;
+import com.socialnetwork.application.adapter.ConsoleAdapter;
+import com.socialnetwork.application.controller.FollowController;
+import com.socialnetwork.application.controller.PostController;
+import com.socialnetwork.application.controller.ReadController;
+import com.socialnetwork.application.controller.WallController;
+import com.socialnetwork.wall.WallService;
+
+public class SocialNetworkConsoleApp {
+    
+    private static final Scanner scanner = new Scanner(System.in);
+    //Infrastructure
+    private static final ConsoleAdapter outPort = new ConsoleAdapter();
+    private static final InMemoryNewFollowerPublisher newFollowerPublisher = new InMemoryNewFollowerPublisher();
+    private static final InMemoryPostCreatedPublisher newPostCreatedPublisher = new InMemoryPostCreatedPublisher();
+
+    //Domain Services
+    private static final AccountService accountService = new AccountService();
+    private static final WallService wallService = new WallService();
+
+    //Controllers
+    private static final PostController postController = new PostController(accountService, newPostCreatedPublisher);
+    private static final ReadController readController = new ReadController(accountService, outPort);
+    private static final FollowController followController = new FollowController(accountService, newFollowerPublisher);
+    private static final WallController wallController = new WallController(wallService, accountService, outPort);
+
+    public static void main(String[] args) {
+        
+        newFollowerPublisher.subscribe(wallService);
+        newPostCreatedPublisher.subscribe(wallService);
+
+        System.out.println("Social Network Console App: ");
+
+        while (true) {
+            System.out.print("> ");
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) continue;
+            if (input.equalsIgnoreCase("exit")) break;
+
+            if (input.contains(" ->")) {
+                String[] parts = input.split(" ->");
+                String accountName = parts[0].trim();
+                String message = parts.length > 1? parts[1].trim() : null;
+                try{
+                    postController.postMessage(accountName, message);
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } else if (input.contains(" follows")) {
+                String[] parts = input.split(" follows");
+                String accountName = parts[0].trim();
+                String followingName = parts.length > 1? parts[1].trim() : null;
+                try {
+                    followController.followAccount(accountName, followingName);
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } else if (input.endsWith(" wall")) {
+                String accountName = input.replace(" wall", "").trim();
+                try {
+                    wallController.getWall(accountName);
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } else {
+                readController.getAccountTimeline(input);
+            }
+        }
+
+        scanner.close();
+
+    }
+    
+}
