@@ -41,38 +41,49 @@ public class SocialNetworkConsoleApp {
             if (input.isEmpty()) continue;
             if (input.equalsIgnoreCase("exit")) break;
 
-            if (input.contains(" ->")) {
-                String[] parts = input.split(" ->");
-                String accountName = parts[0].trim();
-                String message = parts.length > 1? parts[1].trim() : null;
-                try{
-                    postController.postMessage(accountName, message);
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            } else if (input.contains(" follows")) {
-                String[] parts = input.split(" follows");
-                String accountName = parts[0].trim();
-                String followingName = parts.length > 1? parts[1].trim() : null;
-                try {
-                    followController.followAccount(accountName, followingName);
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            } else if (input.endsWith(" wall")) {
-                String accountName = input.replace(" wall", "").trim();
-                try {
-                    wallController.getWall(accountName);
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            } else {
-                readController.getAccountTimeline(input);
-            }
+            if (input.contains(" ->")) posting(input);
+            else if (input.contains(" follows")) following(input);
+            else if (input.endsWith(" wall")) wall(input);
+            else reading(input);
         }
 
         scanner.close();
 
+    }
+
+    private static void posting(String input){
+        String[] parts = input.split(" ->");
+        String accountName = parts[0].trim();
+        String message = parts.length > 1? parts[1].trim() : null;
+        try{
+            postController.postMessage(accountName, message);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void reading(String input){
+        readController.getAccountTimeline(input);
+    }
+
+    private static void following(String input){
+        String[] parts = input.split(" follows");
+        String accountName = parts[0].trim();
+        String followingName = parts.length > 1? parts[1].trim() : null;
+        try {
+            followController.followAccount(accountName, followingName);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void wall(String input){
+        String accountName = input.replace(" wall", "").trim();
+        try {
+            wallController.getWall(accountName);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
     
 }
