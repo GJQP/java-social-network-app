@@ -1,11 +1,13 @@
 package com.socialnetwork.application.controller;
 
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
@@ -18,16 +20,19 @@ public class PostControllerTest {
     private AccountService accountService;
     private PostCreatedPublisher publisher;
 
-    @Test
-    public void postMessage() {
-        
+    @BeforeEach
+    public void setUp() {
         accountService = mock(AccountService.class);
 
         when(accountService.getOrCreateAccount("Alice")).thenReturn(new Account("Alice"));
         when(accountService.getOrCreateAccount("Bob")).thenReturn(new Account("Bob"));
 
         publisher = mock(PostCreatedPublisher.class);
+    }
 
+    @Test
+    public void postMessage() {
+    
         PostController postController = new PostController(accountService, publisher);
 
         postController.postMessage("Alice", "I love the weather today");
@@ -42,6 +47,18 @@ public class PostControllerTest {
 
         verify(publisher, times(3))
         .publish(any(PostCreatedEvent.class));
+
+    }
+
+    @Test
+    public void postEmptyMessage(){
+
+        PostController postController = new PostController(accountService, publisher);
+        
+        assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                postController.postMessage("Alice", "");
+            });
 
     }
 
