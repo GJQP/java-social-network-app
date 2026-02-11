@@ -29,9 +29,13 @@ The WallPost reappers to handle the initial responsability of formatting the Wal
 
 The wall service required multiple events and where placed in the correct folder. Now any service can handle many events implementing the required interface that will be used by the publisher. The old previous test was reused and handled both scenarios at the same time.
 
-Still we need to prevent an Account to follow itself to prevent a loop. Our core will be ready to be assembled to the infrastructure which in this case will be the console and the publisher. 
+Still is needed to prevent an Account to follow itself to prevent a loop. Our core will be ready to be assembled to the infrastructure which in this case will be the console and the publisher. 
 
-Now that we have the services, the controller needs to implement the full use case. It begins to appear the output port to call the method that will implement the printing in the console and the interfaces to call the publisher. 
+Now that domain services are ready, the controller needs to implement the full use case. It begins to appear the output port to call the method that will implement the printing in the console and the interfaces to call the publisher. 
+
+Controllers now implement the interfaces to reproduce the use cases. New edge cases escenarios were added to prevent follow accounts that does not exist, or post empty messages. Domain class exceptions are omitted but can be introduced, and for the moment IllegalArgumentException is used.
+
+Now finally, inside the infrastructure implementation will call the controllers using the publisher implementations, console's output and the app itself.
 
 ## Trade-offs
 
