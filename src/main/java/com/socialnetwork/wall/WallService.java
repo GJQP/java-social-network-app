@@ -7,35 +7,37 @@ import java.util.List;
 import java.util.Map;
 
 import com.socialnetwork.account.Account;
-import com.socialnetwork.events.EventListenerInterface;
+import com.socialnetwork.post.PostCreatedEvent;
+import com.socialnetwork.post.PostCreatedListener;
 import com.socialnetwork.post.TimelineInterface;
 
-public class WallService implements EventListenerInterface<PostCreatedEvent> {
+public class WallService implements PostCreatedListener{
 
     public WallService() {
         wallMessages = new HashMap<>();
     }
 
-    private final Map<Account, List<PostCreatedEvent>> wallMessages;
+    private final Map<Account, List<WallPost>> wallMessages;
     
     public List<TimelineInterface> getWall(Account account){
 
-        List<PostCreatedEvent> posts = wallMessages.get(account);
+        List<WallPost> posts = wallMessages.get(account);
 
         if (posts == null) return Collections.emptyList();
 
-        List<PostCreatedEvent> timeline = List.copyOf(posts);
+        List<TimelineInterface> timeline = List.copyOf(posts);
         return new ArrayList<TimelineInterface>(timeline);
     
     }
 
+    @Override
     public void handleEvent(PostCreatedEvent event) {
-        final Account account = event.getAccount();
+        final Account account = event.account();
 
         // Compute for each follower of the account the wall messages
         for (Account follower : account.getFollowers()) {
             wallMessages.computeIfAbsent(follower, k -> new ArrayList<>());
-            wallMessages.get(follower).add(0, event);
+            wallMessages.get(follower).add(0, new WallPost(event.account(), event.post()));
         }
 
     }

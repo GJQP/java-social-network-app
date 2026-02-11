@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
+import com.socialnetwork.post.PostCreatedEvent;
 
 public class WallServiceTest {
     
