@@ -22,10 +22,14 @@ public class Account {
     }
 
     public void writeMessage(String message){
+        if (message == null || message.isEmpty()) throw new IllegalArgumentException("Message cannot be empty");
+
         timeline.add(0,new Post(message));
     }
 
     public void follow(Account account){
+        if (account == this) throw new IllegalArgumentException("Account cannot follow itself");
+
         following.add(account);
         account.followers.add(this);
     }
