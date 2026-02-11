@@ -29,6 +29,7 @@ public class Account {
 
     public void follow(Account account){
         if (account == this) throw new IllegalArgumentException("Account cannot follow itself");
+        if (following.contains(account)) throw new IllegalArgumentException("Account is already followed");
 
         following.add(account);
         account.followers.add(this);

@@ -81,4 +81,21 @@ public class AccountTest {
             }).withMessage("Message cannot be empty");
     }
 
+    @Test
+    public void preventFollowingAlreadyFollowedAccount() {
+        Account account = new Account("Charlie");
+        Account followingAccount = new Account("Alice");
+        account.follow(followingAccount);
+
+        assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                account.follow(followingAccount);
+            }).withMessage("Account is already followed");
+
+        assertThat(account.getFollowing())
+            .hasSize(1)
+            .first()
+            .isEqualTo(followingAccount);
+    }
+
 }
