@@ -25,6 +25,12 @@ Now that Posting and Reading are ready, and each user can follow another Account
 
 The old WallPost class now turns into a Event, and events will be published as the accounts write messages. Also appears the scenario where the existing posts must be notified to the new follower's wall.
 
+The WallPost reappers to handle the initial responsability of formatting the Wall's output, but also mantaining the event.
+
+The wall service required multiple events and where placed in the correct folder. Now any service can handle many events implementing the required interface that will be used by the publisher. The old previous test was reused and handled both scenarios at the same time.
+
+Still we need to prevent an Account to follow itself to prevent a loop. Our core will be ready to be assembled to the architectural part which in this case will be the console and the publisher. 
+
 ## Trade-offs
 
 While the WallService will have in memory all accounts wall. It will be faster to obtain the wall of the given Account because it will already be ready to read, instead of computing the result. All information of the same Post will be stored once.
