@@ -12,11 +12,12 @@ public class AccountService {
         accounts = new HashMap<>();
     }
 
-    public Optional<Account> getAccount(String name) {
+    public Account getAccount(String name) {
 
         if (name == null || name.isEmpty()) throw new IllegalArgumentException("Account name cannot be empty");
+        if (!accounts.containsKey(name)) throw new IllegalArgumentException("Account does not exists");
 
-        return Optional.ofNullable(accounts.get(name));
+        return accounts.get(name);
     }
 
     public Account getOrCreateAccount(String name) {
