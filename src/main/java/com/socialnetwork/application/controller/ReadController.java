@@ -1,7 +1,10 @@
 package com.socialnetwork.application.controller;
 
+import java.util.List;
+
 import com.socialnetwork.account.AccountService;
 import com.socialnetwork.application.port.ConsoleOutputPort;
+import com.socialnetwork.post.Post;
 
 public class ReadController {
     
@@ -14,7 +17,14 @@ public class ReadController {
     }
 
     public void getAccountTimeline(String accountName){
+        List<Post> posts = accountService.getOrCreateAccount(accountName).getTimeline();
 
+        if (posts.isEmpty()) output.print("No messages in timeline");
+        else {
+            for (Post post: posts) {
+                output.print(post.getTimelineMessage());
+            }
+        }
     }
 
 }
