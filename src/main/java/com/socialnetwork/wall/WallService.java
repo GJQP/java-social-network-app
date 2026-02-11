@@ -37,10 +37,14 @@ public class WallService implements PostCreatedListener, NewFollowerListener{
     public void handleEvent(PostCreatedEvent event) {
         final Account account = event.account();
 
+        //Self post should be added
+        wallMessages.computeIfAbsent(account, k -> new ArrayList<>());
+        wallMessages.get(account).add(0, new WallPost(account, event.post()));
+
         // Compute for each follower of the account the wall messages
         for (Account follower : account.getFollowers()) {
             wallMessages.computeIfAbsent(follower, k -> new ArrayList<>());
-            wallMessages.get(follower).add(0, new WallPost(event.account(), event.post()));
+            wallMessages.get(follower).add(0, new WallPost(account, event.post()));
         }
 
     }
@@ -63,10 +67,10 @@ public class WallService implements PostCreatedListener, NewFollowerListener{
         }
         wallPosts.addAll(wallMessages.get(follower));
 
-        //Order them
-        wallPosts = wallPosts.stream()
-                            .sorted((p1, p2) -> Post.compare(p2.post(), p1.post()))
-                            .toList();
+        //Order them only if there are existings posts
+        if (wallMessages.get(follower).size() > 0){
+            wallPosts.sort((p1, p2) -> Post.compare(p1.post(), p2.post()));
+        }
 
         wallMessages.put(follower, wallPosts);
     }
