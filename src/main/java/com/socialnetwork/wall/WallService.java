@@ -7,11 +7,13 @@ import java.util.List;
 import java.util.Map;
 
 import com.socialnetwork.account.Account;
+import com.socialnetwork.account.NewFollowerEvent;
+import com.socialnetwork.account.NewFollowerListener;
 import com.socialnetwork.post.PostCreatedEvent;
 import com.socialnetwork.post.PostCreatedListener;
 import com.socialnetwork.post.TimelineInterface;
 
-public class WallService implements PostCreatedListener{
+public class WallService implements PostCreatedListener, NewFollowerListener{
 
     public WallService() {
         wallMessages = new HashMap<>();
@@ -40,6 +42,11 @@ public class WallService implements PostCreatedListener{
             wallMessages.get(follower).add(0, new WallPost(event.account(), event.post()));
         }
 
+    }
+
+    @Override
+    public void handleEvent(NewFollowerEvent event) {
+        
     }
 
 }

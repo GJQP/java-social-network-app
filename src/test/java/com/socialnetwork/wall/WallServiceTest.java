@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
+import com.socialnetwork.account.NewFollowerEvent;
 import com.socialnetwork.post.PostCreatedEvent;
 
 public class WallServiceTest {
@@ -71,5 +72,30 @@ public class WallServiceTest {
         assertThat(wall.getWall(follower2).get(0).getTimelineMessage())
             .startsWith("Alice - I love the weather today");
 
+    }
+
+    @Test
+    public void handleNewFollowerEvent() {
+        WallService wall = new WallService();
+
+        Account account = new Account("Alice");
+        account.writeMessage("I love the weather today");
+
+        Account follower1 = new Account("Charlie");
+        Account follower2 = new Account("Bob");
+        follower1.follow(account);
+        follower2.follow(account);
+
+        NewFollowerEvent event1 = new NewFollowerEvent(follower1, account);
+        NewFollowerEvent event2 = new NewFollowerEvent(follower2, account);
+
+        wall.handleEvent(event1);
+        wall.handleEvent(event2);
+
+        assertThat(wall.getWall(follower1).get(0).getTimelineMessage())
+            .startsWith("Alice - I love the weather today");
+
+        assertThat(wall.getWall(follower2).get(0).getTimelineMessage())
+            .startsWith("Alice - I love the weather today");
     }
 }
