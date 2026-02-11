@@ -1,6 +1,7 @@
 package com.socialnetwork.account;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +18,21 @@ public class AccountServiceTest {
             .isNotNull()
             .isSameAs(account);
 
+    }
+
+    @Test
+    public void accountCannotHaveEmptyName() {
+        AccountService accountService = new AccountService();
+        
+        assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                accountService.getOrCreateAccount("");
+            }).withMessage("Account name cannot be empty");
+
+         assertThatExceptionOfType(IllegalArgumentException.class)
+            .isThrownBy(() -> {
+                accountService.getAccount("");
+            }).withMessage("Account name cannot be empty");
     }
 
 }

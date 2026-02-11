@@ -12,17 +12,23 @@ public class AccountService {
         accounts = new HashMap<>();
     }
 
-    public Optional<Account> getAccount(String string) {
-        return Optional.ofNullable(accounts.get(string));
+    public Optional<Account> getAccount(String name) {
+
+        if (name == null || name.isEmpty()) throw new IllegalArgumentException("Account name cannot be empty");
+
+        return Optional.ofNullable(accounts.get(name));
     }
 
-    public Account getOrCreateAccount(String string) {
-        if (accounts.containsKey(string)){ 
-            return accounts.get(string);
+    public Account getOrCreateAccount(String name) {
+
+        if (name == null || name.isEmpty()) throw new IllegalArgumentException("Account name cannot be empty");
+
+        if (accounts.containsKey(name)){ 
+            return accounts.get(name);
         }
         else {
-            Account account = new Account(string);
-            accounts.put(string, account);
+            Account account = new Account(name);
+            accounts.put(name, account);
             return account;
         }
     }
