@@ -18,10 +18,11 @@ public class SocialNetworkConsoleApp {
     private static final InMemoryNewFollowerPublisher newFollowerPublisher = new InMemoryNewFollowerPublisher();
     private static final InMemoryPostCreatedPublisher newPostCreatedPublisher = new InMemoryPostCreatedPublisher();
     private static final AccountRepositoryImpl accountRepository = new AccountRepositoryImpl();
+    private static final WallRepositoryImpl wallRepository = new WallRepositoryImpl();
 
     //Domain Services
     private static final AccountService accountService = new AccountService(accountRepository);
-    private static final WallService wallService = new WallService();
+    private static final WallService wallService = new WallService(wallRepository);
 
     //Controllers
     private static final PostController postController = new PostController(accountService, newPostCreatedPublisher);
