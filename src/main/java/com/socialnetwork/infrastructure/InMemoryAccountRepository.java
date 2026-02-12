@@ -7,11 +7,11 @@ import java.util.Optional;
 import com.socialnetwork.account.Account;
 import com.socialnetwork.account.AccountRepository;
 
-public class AccountRepositoryImpl implements AccountRepository {
+public class InMemoryAccountRepository implements AccountRepository {
 
     private final Map<String, Account> accounts;
 
-    public AccountRepositoryImpl() {
+    public InMemoryAccountRepository() {
         accounts = new HashMap<>();
     }
 

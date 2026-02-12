@@ -9,9 +9,9 @@ import com.socialnetwork.account.Account;
 import com.socialnetwork.wall.WallPost;
 import com.socialnetwork.wall.WallRepository;
 
-public class WallRepositoryImpl implements WallRepository {
+public class InMemoryWallRepository implements WallRepository {
     
-    public WallRepositoryImpl() {
+    public InMemoryWallRepository() {
         wallMessages = new HashMap<>();
     }
 

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
 import com.socialnetwork.account.NewFollowerEvent;
-import com.socialnetwork.infrastructure.WallRepositoryImpl;
+import com.socialnetwork.infrastructure.InMemoryWallRepository;
 import com.socialnetwork.post.PostCreatedEvent;
 
 public class WallServiceTest {
@@ -17,7 +17,7 @@ public class WallServiceTest {
 
     @BeforeEach
     public void setUp() {
-        wallRepository = new WallRepositoryImpl();
+        wallRepository = new InMemoryWallRepository();
         wallService = new WallService(wallRepository);
     }
     

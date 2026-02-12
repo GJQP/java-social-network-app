@@ -6,7 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.socialnetwork.infrastructure.AccountRepositoryImpl;
+import com.socialnetwork.infrastructure.InMemoryAccountRepository;
 
 public class AccountServiceTest {
 
@@ -14,7 +14,7 @@ public class AccountServiceTest {
 
     @BeforeEach
     public void setUp() {
-        accountRepository = new AccountRepositoryImpl();
+        accountRepository = new InMemoryAccountRepository();
     }
     
     @Test

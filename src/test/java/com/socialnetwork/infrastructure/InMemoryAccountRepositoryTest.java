@@ -6,11 +6,11 @@ import org.junit.jupiter.api.Test;
 
 import com.socialnetwork.account.Account;
 
-public class AccountRepositoryImplTest {
+public class InMemoryAccountRepositoryTest {
 
     @Test
     public void saveNewAccount(){
-        AccountRepositoryImpl accountRepository = new AccountRepositoryImpl();
+        InMemoryAccountRepository accountRepository = new InMemoryAccountRepository();
 
         Account account = new Account("Alice");
 
@@ -23,7 +23,7 @@ public class AccountRepositoryImplTest {
 
     @Test
     public void getExistingAccount(){
-        AccountRepositoryImpl accountRepository = new AccountRepositoryImpl();
+        InMemoryAccountRepository accountRepository = new InMemoryAccountRepository();
 
         Account savedAccount = accountRepository.save(new Account("Alice"));
         Account readAccount = accountRepository.getAccountName("Alice").orElse(null);

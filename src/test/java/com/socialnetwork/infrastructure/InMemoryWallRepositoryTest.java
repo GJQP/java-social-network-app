@@ -11,11 +11,11 @@ import com.socialnetwork.account.Account;
 import com.socialnetwork.post.Post;
 import com.socialnetwork.wall.WallPost;
 
-public class WallRepositoryImplTest {
+public class InMemoryWallRepositoryTest {
     
     @Test
     public void saveOwnTimeline() {
-        WallRepositoryImpl wallRepository = new WallRepositoryImpl();
+        InMemoryWallRepository wallRepository = new InMemoryWallRepository();
 
         Account account = new Account("Bob");
         account.writeMessage("Damn! We lost!");
@@ -32,7 +32,7 @@ public class WallRepositoryImplTest {
 
     @Test
     public void getSavedTimeline() {
-        WallRepositoryImpl wallRepository = new WallRepositoryImpl();
+        InMemoryWallRepository wallRepository = new InMemoryWallRepository();
 
         Account account = new Account("Bob");
         account.writeMessage("Damn! We lost!");
