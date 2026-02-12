@@ -37,6 +37,8 @@ Controllers now implement the interfaces to reproduce the use cases. New edge ca
 
 Inside the infrastructure implementation will call the controllers using the publisher implementations, console's output and the app itself.
 
+The application will evolve and abstract where the information is being stored and extract it from the initial domain services, and will bring new architectural elements that can be replaced.
+
 ## Trade-offs
 
 While the WallService will have in memory all accounts wall. It will be faster to obtain the wall of the given Account because it will already be ready to read, instead of computing the result. 
