@@ -2,13 +2,11 @@ package com.socialnetwork.account;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
-import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.socialnetwork.infrastructure.AccountRepositoryImpl;
 
 public class AccountServiceTest {
 
@@ -16,13 +14,7 @@ public class AccountServiceTest {
 
     @BeforeEach
     public void setUp() {
-        accountRepository = mock(AccountRepository.class);
-
-        when(accountRepository.getAccountName("Alice"))
-            .thenReturn(Optional.of(new Account("Alice")));
-
-        when(accountRepository.getAccountName("David"))
-            .thenReturn(Optional.empty());
+        accountRepository = new AccountRepositoryImpl();
     }
     
     @Test
