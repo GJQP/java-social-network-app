@@ -17,9 +17,10 @@ public class SocialNetworkConsoleApp {
     private static final ConsoleAdapter outPort = new ConsoleAdapter();
     private static final InMemoryNewFollowerPublisher newFollowerPublisher = new InMemoryNewFollowerPublisher();
     private static final InMemoryPostCreatedPublisher newPostCreatedPublisher = new InMemoryPostCreatedPublisher();
+    private static final AccountRepositoryImpl accountRepository = new AccountRepositoryImpl();
 
     //Domain Services
-    private static final AccountService accountService = new AccountService();
+    private static final AccountService accountService = new AccountService(accountRepository);
     private static final WallService wallService = new WallService();
 
     //Controllers
