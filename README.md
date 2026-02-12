@@ -7,6 +7,16 @@ The goal is to code a social networking application on a console-based applicati
 - Following: Subscribe to someone's timeline
 - Wall: Retrieve the list of its timeline and who the account follows.
 
+## Running the Social Network App with Docker
+
+Try the app using the docker image and run it inside the console.
+
+```bash
+docker build -t social-network-app .
+
+docker run -it --rm social-network-app
+```
+
 ## Goals
 
 - Focus on core logic: Best way to start a hexagonal architecture application. 
